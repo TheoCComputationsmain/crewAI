@@ -12,10 +12,10 @@ from crewai_core.auth.oauth2 import (
     ProviderFactory as ProviderFactory,
     console,
 )
+from crewai_core.auth.placeholder import forget_placeholder
 from crewai_core.constants import DEFAULT_CREWAI_ENTERPRISE_URL
 from crewai_core.settings import Settings
 
-from crewai_cli.authentication.placeholder import forget_placeholder
 from crewai_cli.authentication.token import get_auth_token
 from crewai_cli.plus_api import PlusAPI
 from crewai_cli.tui_picker import pick

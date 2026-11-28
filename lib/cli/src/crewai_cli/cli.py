@@ -929,7 +929,7 @@ def login() -> None:
 )
 def logout(reset: bool) -> None:
     """Logout from CrewAI AMP."""
-    from crewai_cli.authentication.placeholder import forget_placeholder
+    from crewai_core.auth.placeholder import forget_placeholder
 
     forget_placeholder()
     settings = Settings()

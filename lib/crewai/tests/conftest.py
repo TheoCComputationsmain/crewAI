@@ -20,6 +20,29 @@ def reset_global_rag_client() -> Generator[None, None, None]:
     clear_rag_config()
 
 
+@pytest.fixture
+def temporary_account(monkeypatch: pytest.MonkeyPatch) -> None:
+    """This machine holds a temporary AMP account for whichever AMP the test
+    points at, so a run with no login uploads its trace there
+    (`crewai_core.auth.placeholder`)."""
+    from datetime import datetime, timedelta, timezone
+
+    from crewai_core.auth.placeholder import Placeholder, origin_of
+
+    def saved(base_url: str) -> Placeholder:
+        return Placeholder(
+            token="pat_test",
+            organization_uuid="0f3c2a5e-7d4b-4c1e-9a8f-1b2c3d4e5f60",
+            expires_at=datetime.now(timezone.utc) + timedelta(days=7),
+            claim_url="https://amp.test/claim?code=test",
+            origin=origin_of(base_url),
+        )
+
+    monkeypatch.setattr(
+        "crewai.telemetry.tracing.ephemeral.saved_placeholder", saved
+    )
+
+
 def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
     """Skip ``requires_chromadb`` tests when chromadb is not installed."""
     if find_spec("chromadb") is not None:

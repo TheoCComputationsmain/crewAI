@@ -18,7 +18,7 @@ import httpx
 import pytest
 
 from crewai_cli import run_crew
-from crewai_cli.authentication import placeholder as placeholder_module
+from crewai_core.auth import placeholder as placeholder_module
 from crewai_cli.authentication.main import AuthenticationCommand
 from crewai_cli.cli import deploy_create, deploy_push, logout
 from crewai_cli.command import AuthenticationRequiredError

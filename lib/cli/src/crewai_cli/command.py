@@ -3,13 +3,12 @@ from __future__ import annotations
 from collections.abc import Callable
 import json
 
+from crewai_core.auth.placeholder import Placeholder, PlaceholderSource
 from crewai_core.telemetry import Telemetry
 import httpx
 from rich.console import Console
 
 from crewai_cli.authentication.placeholder import (
-    Placeholder,
-    PlaceholderSource,
     discard_rejected_placeholder,
     placeholder_client,
     placeholder_for,

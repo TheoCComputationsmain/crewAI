@@ -54,6 +54,7 @@ import uuid
 import webbrowser
 
 import click
+from crewai_core.auth.placeholder import Placeholder
 from crewai_core.constants import DEFAULT_CREWAI_ENTERPRISE_URL
 from crewai_core.plus_api import restore_machine_transport
 from crewai_core.settings import Settings
@@ -64,7 +65,6 @@ from rich.table import Table
 from rich.text import Text
 
 from crewai_cli.authentication.placeholder import (
-    Placeholder,
     discard_rejected_placeholder,
     placeholder_client,
     placeholder_for,

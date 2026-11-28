@@ -30,6 +30,10 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 import pytest
 
 
+# Runs here have no login: their traces go to the temporary account.
+pytestmark = pytest.mark.usefixtures("temporary_account")
+
+
 class _TraceTestLLM(BaseLLM):
     def __init__(self):
         super().__init__(model="local-test")
@@ -452,7 +456,8 @@ class TestTraceListenerSetup:
 
         with trace_consent(consent):
             _traced_crew().kickoff()
-        assert [tier for tier, _ in trace_transport.grants] == ["ephemeral"]
+        # No login: the upload goes to the temporary account.
+        assert [tier for tier, _ in trace_transport.grants] == ["authenticated"]
         assert trace_transport.exporter.get_finished_spans()
 
     def test_trace_listener_with_authenticated_user(self, trace_transport, monkeypatch):
